@@ -79,7 +79,7 @@ export async function startServer(config: RuntimeConfig) {
       );
     server.once("error", failed);
     server.listen(
-      { port: config.port, host: "0.0.0.0", reusePort: true },
+      { port: config.port, host: config.nodeEnv === "production" && !config.cookieSecure ? "127.0.0.1" : "0.0.0.0", reusePort: true },
       () => {
         server.off("error", failed);
         lifecycle.markServing();
