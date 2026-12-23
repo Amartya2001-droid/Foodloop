@@ -134,3 +134,13 @@ See [AGENTS.md](AGENTS.md) for branch, PR, test and reporting rules. Daily repor
 
 ### Security hardening
 Chat accepts a single user question and never accepts client-supplied system or assistant roles. Image uploads are limited to single-frame JPEG/PNG/WebP, decoded under pixel and memory/concurrency limits, resized and re-encoded as metadata-free PNG before being saved or sent to optional inspection. Legacy raw uploads are not served; migrate verified legacy images out-of-band before rollout. Process-local rate limits and local asset storage are suitable for a single-process demo only; durable shared sessions, distributed rate limits, asset quotas and HTTPS/origin configuration remain production gates.
+
+### Candidate verification and deployment boundary
+
+Pull requests run build, local API tests (including two synthetic accounts and
+a loopback-only fake provider) and browser tests. Main pushes run the same
+CI checks; this repository's workflow does not publish a service. A future
+production release still needs a provider-side key, verified TLS/trusted
+reverse proxy and origin design, persistent database isolation/backup tests,
+durable asset quota and scanning, and shared session/rate-limiting design.
+No real accounts, photos or paid provider requests belong in CI.
