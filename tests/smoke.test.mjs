@@ -212,7 +212,7 @@ for (const mode of ["production", "development"]) {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              messages: [{ role: "user", content: "Hello" }],
+              message: "Hello",
             }),
           })
         ).status,

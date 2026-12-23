@@ -36,9 +36,12 @@ export function readConfig(env: NodeJS.ProcessEnv): RuntimeConfig {
     port > 65535
   )
     issues.push("PORT must be a decimal integer from 1 to 65535");
-  const cookieText = env.COOKIE_SECURE ?? "false";
+  const cookieText = env.COOKIE_SECURE ?? (nodeEnv === "production" && storageMode === "database" ? "true" : "false");
   if (!["true", "false"].includes(cookieText))
     issues.push("COOKIE_SECURE must be true or false");
+
+  if (nodeEnv === "production" && storageMode === "database" && cookieText !== "true")
+    issues.push("COOKIE_SECURE must be true for production database storage");
 
   const databaseUrl = env.DATABASE_URL || undefined;
   if (storageMode === "database" && !databaseUrl)

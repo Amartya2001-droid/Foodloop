@@ -18,7 +18,7 @@ STORAGE_MODE=memory npm run dev
 STORAGE_MODE=memory npm start
 ```
 
-Open http://localhost:5000 (`PORT` overrides it). No key, seeded account or hosted database is required. Register two accounts in separate browser profiles: one donor and one recipient. Passwords need 12–128 characters. Memory mode keeps accounts/listings/readings/reservations in one process and resets them on restart. Uploaded listing photos use the local `uploads/` directory and are not a persistent production asset store.
+Open http://localhost:5000 (`PORT` overrides it). No key, seeded account or hosted database is required. Register two accounts in separate browser profiles: one donor and one recipient. Passwords need 12–128 characters. Memory mode keeps accounts/listings/readings/reservations in one process and resets them on restart. Uploaded listing photos use the local `sanitized-uploads/` directory and are not a persistent production asset store.
 
 Try the flow:
 
@@ -96,7 +96,7 @@ The PostgreSQL adapter implements the same workflows with transactions/row locks
 | `STORAGE_MODE` | Defaults to `database` | `database` or explicit `memory`. Use `memory` for credential-free, ephemeral local runs. No silent fallback. |
 | `DATABASE_URL` | Required in database mode | PostgreSQL URL (`postgres:`/`postgresql:`) with hostname and database name, no raw whitespace or fragment. Any supplied nonempty value is syntax-checked, even in memory mode. No real URL is supplied by this repo; Amartya provides approved compatible configuration. |
 | `PORT` | Defaults to `5000` | Complete decimal integer **1–65535**, no trailing text, whitespace, fractional/scientific notation or port zero. Binds `0.0.0.0` on that one HTTP port. Bind failures name PORT. |
-| `COOKIE_SECURE` | Defaults to `false` for local HTTP | Exact `true` or `false`. Real HTTPS hosting requires secure cookies; this flag does not configure TLS or trusted proxy handling. |
+| `COOKIE_SECURE` | Defaults to `true` for production database mode; false for loopback-only local production demo | Exact `true` or `false`. Production database mode refuses insecure cookies; TLS/trusted proxy handling remains a deployment gate. Production with insecure cookies binds only to loopback. |
 | `OPENAI_API_KEY` | Optional; unset/empty disables external AI | Non-whitespace token when supplied. No prefix/credential is guessed and no provider call is made at startup. Manual workflows work without it; AI endpoints remain unavailable without a key. |
 | `OPENAI_BASE_URL` | Optional; requires `OPENAI_API_KEY` if set | HTTPS, or HTTP on `localhost`, `127.0.0.1` or `[::1]` for a local stub. No userinfo, query, fragment or raw whitespace. Never accepted from browser input. |
 | `ORGANIZATION_REVIEWER_IDS` | Optional; unset/empty means no reviewer | Unique comma-separated UUID references to **existing trusted accounts selected by Amartya**. Whitespace around entries is trimmed and UUID case normalized. Invalid, duplicate, empty or nonexistent references fail startup; no accounts/roles are created automatically. |
@@ -131,3 +131,16 @@ Startup subprocess tests were first run against unchanged merged main (15 cases:
 [MIT LICENSE](LICENSE) matches the package declaration. No contradictory tracked-text licence notice was found in Day 2; third-party licences and binary asset provenance were not audited. Historical [DB-VERIFICATION.md](DB-VERIFICATION.md), `INSTRUCTIONS.md` and `replit.md` describe older snapshots or aspirations, not current feature guarantees. This README is the current status.
 
 See [AGENTS.md](AGENTS.md) for branch, PR, test and reporting rules. Daily reports: [issue #1](https://github.com/Amartya2001-droid/Foodloop/issues/1).
+
+### Security hardening
+Chat accepts a single user question and never accepts client-supplied system or assistant roles. Image uploads are limited to single-frame JPEG/PNG/WebP, decoded under pixel and memory/concurrency limits, resized and re-encoded as metadata-free PNG before being saved or sent to optional inspection. Legacy raw uploads are not served; migrate verified legacy images out-of-band before rollout. Process-local rate limits and local asset storage are suitable for a single-process demo only; durable shared sessions, distributed rate limits, asset quotas and HTTPS/origin configuration remain production gates.
+
+### Candidate verification and deployment boundary
+
+Pull requests run build, local API tests (including two synthetic accounts and
+a loopback-only fake provider) and browser tests. Main pushes run the same
+CI checks; this repository's workflow does not publish a service. A future
+production release still needs a provider-side key, verified TLS/trusted
+reverse proxy and origin design, persistent database isolation/backup tests,
+durable asset quota and scanning, and shared session/rate-limiting design.
+No real accounts, photos or paid provider requests belong in CI.
