@@ -23,7 +23,7 @@ export default function AIAssistantChat({ onClose }: AIAssistantChatProps) {
     {
       id: "1",
       role: "assistant",
-      content: "Hi! I'm your AI assistant. I can help you post food, understand quality scores, and find optimal pickup times. How can I help you today?",
+      content: "Ask me a standalone question about using FoodLoop. I cannot certify food safety or determine whether food is safe to eat. Each answer is independent.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -51,15 +51,10 @@ export default function AIAssistantChat({ onClose }: AIAssistantChatProps) {
     setIsLoading(true);
 
     try {
-      const apiMessages = updatedMessages.map(msg => ({
-        role: msg.role,
-        content: msg.content
-      }));
-
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: apiMessages }),
+        body: JSON.stringify({ message: userMessage.content }),
       });
 
       if (!response.ok) {

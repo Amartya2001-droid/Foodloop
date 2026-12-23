@@ -9,3 +9,5 @@ uploads/*
 
 playwright-report/
 test-results/
+
+/sanitized-uploads/
