@@ -7,7 +7,8 @@ import ListingDetailPage from "@/pages/ListingDetailPage";
 import PickupsPage from "@/pages/PickupsPage";
 import MonitorPage from "@/pages/MonitorPage";
 import ImpactPage from "@/pages/ImpactPage";
-import Placeholder from "@/pages/Placeholder";
+import OrganizationDetailPage from "@/pages/OrganizationDetailPage";
+import OrganizationsPage from "@/pages/OrganizationsPage";
 import PostFoodPage from "@/pages/PostFoodPage";
 
 export function AppRoutes() {
@@ -21,7 +22,8 @@ export function AppRoutes() {
         <Route path="/pickups" element={<PickupsPage />} />
         <Route path="/monitor" element={<MonitorPage />} />
         <Route path="/impact" element={<ImpactPage />} />
-        <Route path="/organizations" element={<Placeholder title="Organizations" />} />
+        <Route path="/organizations" element={<OrganizationsPage />} />
+        <Route path="/organizations/:id" element={<OrganizationDetailPage />} />
       </Routes>
     </Layout>
   );
