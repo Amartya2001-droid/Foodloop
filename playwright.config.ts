@@ -1,31 +1,25 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
+
 export default defineConfig({
-  testDir: "./tests/browser",
-  timeout: 60000,
-  workers: 1,
+  testDir: "e2e",
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
-    baseURL: "http://127.0.0.1:5140",
-    headless: true,
-    launchOptions: {
-      ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
-        ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE }
-        : {}),
-      args: ["--no-sandbox"],
-    },
+    baseURL: "http://localhost:4173",
     trace: "retain-on-failure",
+    timezoneId: "America/Halifax",
+    // Also skips chart animations, so screenshots show finished charts.
+    reducedMotion: "reduce",
   },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1360, height: 900 } } },
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
   webServer: {
-    command: process.env.PLAYWRIGHT_DEV === "1" ? "npm run dev" : "npm start",
-    url: "http://127.0.0.1:5140/api/auth/me",
-    env: {
-      PORT: "5140",
-      STORAGE_MODE: "memory",
-      DATABASE_URL: "",
-      OPENAI_API_KEY: "",
-      OPENAI_BASE_URL: "",
-      ORGANIZATION_REVIEWER_IDS: "",
-      COOKIE_SECURE: "false",
-    },
-    reuseExistingServer: false,
+    command: "npm run build && npm run preview -- --port 4173 --strictPort",
+    url: "http://localhost:4173",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
   },
 });
