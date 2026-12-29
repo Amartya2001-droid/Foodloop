@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import clsx from "clsx";
 import { asset } from "@/lib/asset";
+import AssistantChat from "./AssistantChat";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
@@ -79,6 +80,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <p>Demo data is fictional and stored only in this browser.</p>
         </div>
       </footer>
+      <AssistantChat />
     </div>
   );
 }
