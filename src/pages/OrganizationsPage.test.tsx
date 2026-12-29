@@ -11,9 +11,9 @@ describe("Organizations", () => {
     expect(screen.queryByRole("heading", { name: "Harbourview Community Fridge" })).not.toBeInTheDocument();
   });
 
-  it("shows an organization with its linked donations", () => {
+  it("shows an organization with its linked donations", async () => {
     renderAt("/organizations/org-southend-pantry");
-    expect(screen.getByRole("heading", { level: 1, name: "South End Neighbourhood Pantry" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "South End Neighbourhood Pantry" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Linked donations \(2\)/ })).toBeInTheDocument();
   });
 });
