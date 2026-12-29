@@ -28,6 +28,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Optional: URL of a deployed AI proxy (a repository variable, not a secret).
+          VITE_AI_API_URL: ${{ vars.AI_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

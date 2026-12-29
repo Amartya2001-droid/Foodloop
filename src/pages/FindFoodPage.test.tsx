@@ -35,3 +35,34 @@ describe("Find food map", () => {
     expect(await screen.findByTestId("food-map")).toHaveTextContent("4 pins");
   });
 });
+
+describe("Describe what you need", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("ranks listings offline by keywords when AI is off", async () => {
+    const { default: userEvent } = await import("@testing-library/user-event");
+    renderAt("/food");
+    await userEvent.type(screen.getByRole("textbox", { name: "Describe what you need" }), "halal vegan dinner");
+    await userEvent.click(screen.getByRole("button", { name: "Find matches" }));
+    expect(await screen.findByText(/Best matches for/)).toBeInTheDocument();
+    expect(screen.getByText("Keyword matching (AI off)")).toBeInTheDocument();
+    const first = screen.getAllByRole("listitem")[0];
+    expect(first).toHaveTextContent("Vegetable curry trays");
+  });
+
+  it("uses Cohere Rerank order and scores when AI is on", async () => {
+    const { default: userEvent } = await import("@testing-library/user-event");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) =>
+        String(url).endsWith("/status")
+          ? new Response(JSON.stringify({ enabled: true }))
+          : new Response(JSON.stringify({ results: [{ index: 3, score: 0.87 }] })),
+      ),
+    );
+    renderAt("/food");
+    expect(await screen.findByText("Ranked by Cohere Rerank")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Food that keeps for a week" }));
+    expect(await screen.findByText("87%")).toBeInTheDocument();
+  });
+});
