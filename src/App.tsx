@@ -1,8 +1,31 @@
+import { HashRouter, Route, Routes } from "react-router-dom";
+import Layout from "@/components/Layout";
+import { StoreProvider } from "@/data/store";
+import Placeholder from "@/pages/Placeholder";
+
+export function AppRoutes() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Placeholder title="FoodLoop" />} />
+        <Route path="/food" element={<Placeholder title="Find food" />} />
+        <Route path="/post" element={<Placeholder title="Post food" />} />
+        <Route path="/pickups" element={<Placeholder title="Pickups" />} />
+        <Route path="/monitor" element={<Placeholder title="Monitor" />} />
+        <Route path="/impact" element={<Placeholder title="Impact" />} />
+        <Route path="/organizations" element={<Placeholder title="Organizations" />} />
+      </Routes>
+    </Layout>
+  );
+}
+
+/** Hash routing keeps deep links working on static hosts such as GitHub Pages. */
 export default function App() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
-      <h1 className="text-4xl font-bold text-brand-700">FoodLoop</h1>
-      <p className="mt-2 text-stone-600">Rescue surplus food, feed your neighbours.</p>
-    </main>
+    <StoreProvider>
+      <HashRouter>
+        <AppRoutes />
+      </HashRouter>
+    </StoreProvider>
   );
 }
