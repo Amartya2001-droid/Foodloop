@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import Field from "@/components/Field";
 import PageHeader from "@/components/PageHeader";
+import PhotoPicker from "@/components/PhotoPicker";
 import { useStore } from "@/data/store";
 import { emptyForm, validateListingForm, type FormErrors, type ListingFormState } from "@/domain/listingForm";
 import { CATEGORY_LABELS, DIETARY_TAGS, FOOD_CATEGORIES, STORAGE_LABELS, type StorageType } from "@/domain/types";
@@ -62,6 +63,7 @@ export default function PostFoodPage() {
       <form onSubmit={submit} noValidate className="space-y-8">
         <section className="card space-y-4 p-6">
           <h2 className="font-semibold">What is it?</h2>
+          <PhotoPicker value={form.imageUrl} onChange={(url) => set("imageUrl", url)} />
           <Field label="Title" htmlFor="title" error={errors.title}>
             <input {...input("title")} value={form.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. Day-old bagels" />
           </Field>
