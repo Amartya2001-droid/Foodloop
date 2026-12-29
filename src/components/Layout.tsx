@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import clsx from "clsx";
 import { asset } from "@/lib/asset";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
   { to: "/food", label: "Find food" },
@@ -44,6 +45,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-1">
+            <ThemeToggle />
             <button
               type="button"
               className="btn-ghost px-2 lg:hidden"
