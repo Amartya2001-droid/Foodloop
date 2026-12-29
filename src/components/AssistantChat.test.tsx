@@ -13,3 +13,18 @@ describe("Assistant chat", () => {
     expect(within(dialog).getByRole("link", { name: /Post food/ })).toBeInTheDocument();
   });
 });
+
+describe("Assistant chat scrolling", () => {
+  it("survives browsers whose scrollIntoView returns a Promise", async () => {
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = () => Promise.resolve() as unknown as void;
+    try {
+      renderAt("/");
+      await userEvent.click(screen.getByRole("button", { name: "Open helper" }));
+      await userEvent.click(screen.getByRole("button", { name: "What's available now?" }));
+      expect(screen.getByRole("dialog", { name: "FoodLoop helper" })).toHaveTextContent(/listings are ready now/);
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+});
