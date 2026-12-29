@@ -1,6 +1,7 @@
 import { ArrowLeft, Clock, ExternalLink, MapPin, Package, Snowflake, User } from "lucide-react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import CategoryArt from "@/components/CategoryArt";
+import ReadingsPanel from "@/components/ReadingsPanel";
 import ReserveForm from "@/components/ReserveForm";
 import SafetyPanel from "@/components/SafetyPanel";
 import { useStore } from "@/data/store";
@@ -13,7 +14,7 @@ import { formatDateTime, formatKg, formatWindow } from "@/lib/format";
 export default function ListingDetailPage() {
   const { id = "" } = useParams();
   const location = useLocation();
-  const { getListing, getOrganization, reserveListing } = useStore();
+  const { getListing, getOrganization, reserveListing, recordReading } = useStore();
   const listing = getListing(id);
 
   if (!listing) {
@@ -84,6 +85,9 @@ export default function ListingDetailPage() {
               </dl>
             </div>
           </div>
+          {listing.storage !== "room" && status !== "collected" && (
+            <ReadingsPanel listing={listing} onRecord={(t, h) => recordReading(listing.id, t, h)} />
+          )}
         </div>
 
         <aside className="space-y-6">

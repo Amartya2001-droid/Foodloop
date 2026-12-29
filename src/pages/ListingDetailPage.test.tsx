@@ -25,3 +25,19 @@ describe("Listing detail", () => {
     expect(screen.getByRole("heading", { name: "Listing not found" })).toBeInTheDocument();
   });
 });
+
+describe("Temperature log", () => {
+  it("updates the safety check when a cold reading is logged", async () => {
+    renderAt("/food/seed-curry");
+    await userEvent.type(screen.getByLabelText("Temp (°C)"), "3.2");
+    await userEvent.click(screen.getByRole("button", { name: "Log" }));
+    expect(screen.getByText(/3.2 °C is within the 4 °C target/)).toBeInTheDocument();
+  });
+
+  it("rejects an impossible reading", async () => {
+    renderAt("/food/seed-curry");
+    await userEvent.type(screen.getByLabelText("Temp (°C)"), "300");
+    await userEvent.click(screen.getByRole("button", { name: "Log" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/between -40 and 60/);
+  });
+});
