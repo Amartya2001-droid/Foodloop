@@ -5,6 +5,7 @@ import { LayoutGrid, Map as MapIcon, PlusCircle } from "lucide-react";
 import FilterBar from "@/components/FilterBar";
 import ListingCard from "@/components/ListingCard";
 import PageHeader from "@/components/PageHeader";
+import SmartSearch from "@/components/SmartSearch";
 import { useStore } from "@/data/store";
 import { DEFAULT_FILTERS, filterListings } from "@/domain/filters";
 import { effectiveStatus } from "@/domain/lifecycle";
@@ -31,6 +32,7 @@ export default function FindFoodPage() {
           </Link>
         }
       />
+      <SmartSearch listings={available} />
       <FilterBar value={filters} onChange={setFilters} />
       <div className="mb-4 inline-flex rounded-xl border border-stone-200 p-1 dark:border-stone-800" role="tablist" aria-label="View">
         {([
