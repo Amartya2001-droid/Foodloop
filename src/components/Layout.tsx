@@ -2,6 +2,7 @@ import { Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import clsx from "clsx";
+import { useStore } from "@/data/store";
 import { asset } from "@/lib/asset";
 import AssistantChat from "./AssistantChat";
 import ThemeToggle from "./ThemeToggle";
@@ -17,6 +18,7 @@ const NAV = [
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const { resetDemo } = useStore();
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     clsx(
@@ -77,7 +79,18 @@ export default function Layout({ children }: { children: ReactNode }) {
       <footer className="border-t border-stone-200 py-8 text-sm text-stone-500 dark:border-stone-800">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>FoodLoop · Rescue surplus food, feed your neighbours.</p>
-          <p>Demo data is fictional and stored only in this browser.</p>
+          <p>
+            Demo data is fictional and stored only in this browser.{" "}
+            <button
+              type="button"
+              className="font-medium text-brand-700 underline hover:text-brand-800 dark:text-brand-300"
+              onClick={() => {
+                if (window.confirm("Reset FoodLoop to the original demo data? Your changes in this browser will be lost.")) resetDemo();
+              }}
+            >
+              Reset demo data
+            </button>
+          </p>
         </div>
       </footer>
       <AssistantChat />
