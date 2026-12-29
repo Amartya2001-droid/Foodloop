@@ -7,7 +7,7 @@ import { StoreProvider } from "@/data/store";
 export function renderAt(path: string) {
   return render(
     <StoreProvider>
-      <MemoryRouter initialEntries={[path]}>
+      <MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AppRoutes />
       </MemoryRouter>
     </StoreProvider>,

@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import { StoreProvider } from "@/data/store";
 import FindFoodPage from "@/pages/FindFoodPage";
 import HomePage from "@/pages/HomePage";
+import ListingDetailPage from "@/pages/ListingDetailPage";
 import Placeholder from "@/pages/Placeholder";
 import PostFoodPage from "@/pages/PostFoodPage";
 
@@ -12,6 +13,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/food" element={<FindFoodPage />} />
+        <Route path="/food/:id" element={<ListingDetailPage />} />
         <Route path="/post" element={<PostFoodPage />} />
         <Route path="/pickups" element={<Placeholder title="Pickups" />} />
         <Route path="/monitor" element={<Placeholder title="Monitor" />} />
@@ -26,7 +28,7 @@ export function AppRoutes() {
 export default function App() {
   return (
     <StoreProvider>
-      <HashRouter>
+      <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <AppRoutes />
       </HashRouter>
     </StoreProvider>
