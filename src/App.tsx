@@ -2,13 +2,14 @@ import { HashRouter, Route, Routes } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { StoreProvider } from "@/data/store";
 import FindFoodPage from "@/pages/FindFoodPage";
+import HomePage from "@/pages/HomePage";
 import Placeholder from "@/pages/Placeholder";
 
 export function AppRoutes() {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<Placeholder title="FoodLoop" />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/food" element={<FindFoodPage />} />
         <Route path="/post" element={<Placeholder title="Post food" />} />
         <Route path="/pickups" element={<Placeholder title="Pickups" />} />
