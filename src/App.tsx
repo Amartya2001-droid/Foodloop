@@ -4,6 +4,7 @@ import { StoreProvider } from "@/data/store";
 import FindFoodPage from "@/pages/FindFoodPage";
 import HomePage from "@/pages/HomePage";
 import Placeholder from "@/pages/Placeholder";
+import PostFoodPage from "@/pages/PostFoodPage";
 
 export function AppRoutes() {
   return (
@@ -11,7 +12,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/food" element={<FindFoodPage />} />
-        <Route path="/post" element={<Placeholder title="Post food" />} />
+        <Route path="/post" element={<PostFoodPage />} />
         <Route path="/pickups" element={<Placeholder title="Pickups" />} />
         <Route path="/monitor" element={<Placeholder title="Monitor" />} />
         <Route path="/impact" element={<Placeholder title="Impact" />} />
