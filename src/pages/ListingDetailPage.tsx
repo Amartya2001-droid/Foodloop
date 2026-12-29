@@ -2,6 +2,7 @@ import { ArrowLeft, Clock, ExternalLink, MapPin, Package, Snowflake, User } from
 import { Link, useLocation, useParams } from "react-router-dom";
 import CategoryArt from "@/components/CategoryArt";
 import ReadingsPanel from "@/components/ReadingsPanel";
+import RecipeIdeas from "@/components/RecipeIdeas";
 import ReserveForm from "@/components/ReserveForm";
 import SafetyPanel from "@/components/SafetyPanel";
 import { useStore } from "@/data/store";
@@ -14,7 +15,7 @@ import { formatDateTime, formatKg, formatWindow } from "@/lib/format";
 export default function ListingDetailPage() {
   const { id = "" } = useParams();
   const location = useLocation();
-  const { getListing, getOrganization, reserveListing, recordReading } = useStore();
+  const { listings, getListing, getOrganization, reserveListing, recordReading } = useStore();
   const listing = getListing(id);
 
   if (!listing) {
@@ -85,6 +86,9 @@ export default function ListingDetailPage() {
               </dl>
             </div>
           </div>
+          {status !== "collected" && status !== "expired" && safety.level !== "unsafe" && (
+            <RecipeIdeas listing={listing} nearby={listings.filter((l) => effectiveStatus(l, now) === "available")} />
+          )}
           {listing.storage !== "room" && status !== "collected" && (
             <ReadingsPanel listing={listing} onRecord={(t, h) => recordReading(listing.id, t, h)} />
           )}

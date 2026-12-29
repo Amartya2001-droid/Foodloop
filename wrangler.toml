@@ -1,0 +1,10 @@
+# Optional: deploys server/worker.ts as the FoodLoop AI proxy on Cloudflare
+# Workers (free tier). The Cohere key is a secret, never a var:
+#   npx wrangler secret put COHERE_API_KEY
+name = "foodloop-ai"
+main = "server/worker.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The site(s) allowed to call this proxy from the browser.
+ALLOWED_ORIGINS = "https://amartya2001-droid.github.io"
