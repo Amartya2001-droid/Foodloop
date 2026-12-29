@@ -22,3 +22,16 @@ describe("Find food filters", () => {
     expect(screen.getByText("Nothing matches those filters.")).toBeInTheDocument();
   });
 });
+
+vi.mock("@/components/FoodMap", () => ({
+  default: ({ listings }: { listings: unknown[] }) => <div data-testid="food-map">{listings.length} pins</div>,
+}));
+
+describe("Find food map", () => {
+  it("switches to the map view with the filtered listings", async () => {
+    const { default: userEvent } = await import("@testing-library/user-event");
+    renderAt("/food");
+    await userEvent.click(screen.getByRole("tab", { name: "Map" }));
+    expect(await screen.findByTestId("food-map")).toHaveTextContent("4 pins");
+  });
+});
