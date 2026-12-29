@@ -9,7 +9,7 @@ export default function FilterBar({ value, onChange }: { value: ListingFilters; 
 
   return (
     <div className="card mb-6 space-y-4 p-4">
-      <div className="grid gap-3 md:grid-cols-[1fr_200px_180px]">
+      <div className="grid gap-3 md:grid-cols-[1fr_200px_220px]">
         <label className="relative">
           <span className="sr-only">Search food</span>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" aria-hidden />

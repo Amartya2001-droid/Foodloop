@@ -24,7 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     clsx(
       "rounded-lg px-3 py-2 text-sm font-medium transition",
       isActive
-        ? "bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200"
+        ? "bg-brand-50 text-brand-700 dark:bg-brand-800/60 dark:text-white"
         : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white",
     );
 

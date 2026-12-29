@@ -42,6 +42,7 @@ test("post food, reserve it, collect it and see the impact", async ({ page }) =>
   await page.getByLabel("vegetarian").check();
   await page.getByLabel("Donor name").fill("Harbour Café");
   await page.getByLabel("Drop-off partner (optional)").selectOption({ label: "Dartmouth Commons Fridge" });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, "post-food");
   await page.getByRole("button", { name: "Post listing" }).click();
 
@@ -53,6 +54,7 @@ test("post food, reserve it, collect it and see the impact", async ({ page }) =>
 
   await page.getByLabel("Your name or organization").fill("Quinpool Warm Meal Shelter");
   await page.getByLabel("Phone or email").fill("kitchen@example.org");
+  await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, "listing-detail");
   await page.getByRole("button", { name: "Reserve" }).click();
   await expect(page.getByRole("heading", { name: "Reserved" })).toBeVisible();
@@ -63,6 +65,7 @@ test("post food, reserve it, collect it and see the impact", async ({ page }) =>
 
   await page.goto("/#/impact");
   await expect(page.getByText("Food rescued").locator("..")).toContainText("65 kg");
+  await expect(page.locator("a[aria-current=page]").first()).toHaveText("Impact");
   await shot(page, "impact");
 });
 
