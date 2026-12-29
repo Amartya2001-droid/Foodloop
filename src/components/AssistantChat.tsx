@@ -16,7 +16,11 @@ export default function AssistantChat() {
   ]);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => endRef.current?.scrollIntoView?.({ block: "end" }), [messages, open]);
+  // Braces matter: newer browsers return a Promise from scrollIntoView, and
+  // React would try to call it as the effect's cleanup.
+  useEffect(() => {
+    endRef.current?.scrollIntoView?.({ block: "end" });
+  }, [messages, open]);
 
   const ask = (text: string) => {
     if (!text.trim()) return;
