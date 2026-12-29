@@ -9,6 +9,8 @@ export default defineConfig({
     baseURL: "http://localhost:4173",
     trace: "retain-on-failure",
     timezoneId: "America/Halifax",
+    // Also skips chart animations, so screenshots show finished charts.
+    reducedMotion: "reduce",
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1360, height: 900 } } },

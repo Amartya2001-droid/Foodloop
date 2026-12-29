@@ -5,11 +5,13 @@ import { useStore } from "@/data/store";
 import { CO2E_PER_KG, KG_PER_MEAL, summarizeImpact } from "@/domain/impact";
 import { CATEGORY_LABELS } from "@/domain/types";
 import { formatKg } from "@/lib/format";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 const weekday = new Intl.DateTimeFormat("en-CA", { weekday: "short", timeZone: "UTC" });
 
 export default function ImpactPage() {
   const { listings } = useStore();
+  const reduceMotion = useReducedMotion();
   const s = summarizeImpact(listings);
   const maxCategory = Math.max(1, ...s.byCategory.map((c) => c.kg));
 
@@ -36,7 +38,7 @@ export default function ImpactPage() {
                 <XAxis dataKey="day" tick={{ fontSize: 12 }} stroke="currentColor" strokeOpacity={0.4} />
                 <YAxis tick={{ fontSize: 12 }} stroke="currentColor" strokeOpacity={0.4} />
                 <Tooltip formatter={(v) => [`${v} kg`, "Collected"]} cursor={{ fill: "rgba(45,156,100,0.08)" }} />
-                <Bar dataKey="kg" fill="#2d9c64" radius={[6, 6, 0, 0]} />
+                <Bar isAnimationActive={!reduceMotion} dataKey="kg" fill="#2d9c64" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
