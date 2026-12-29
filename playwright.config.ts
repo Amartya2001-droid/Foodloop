@@ -17,7 +17,9 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npm run build && npm run preview -- --port 4173 --strictPort",
+    // VITE_AI_API_URL points the build at /api/ai, which the AI tests stub
+    // with page.route. Elsewhere that path isn't JSON, so AI reads as off.
+    command: "VITE_AI_API_URL=/api/ai npm run build && npm run preview -- --port 4173 --strictPort",
     url: "http://localhost:4173",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
