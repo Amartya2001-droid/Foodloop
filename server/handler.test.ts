@@ -58,12 +58,34 @@ describe("chat", () => {
     expect(messages[0].content).toMatch(/FoodLoop/);
     expect(messages[1]).toEqual({ role: "user", content: "Any vegan food?" });
     expect(calls[0].body.documents).toEqual(chatBody.documents);
+    expect(calls[0].body.thinking).toEqual({ type: "disabled" });
+  });
+
+  it("drops citations that point into thinking instead of the answer", async () => {
+    const { impl } = fakeCohere({
+      message: {
+        content: [
+          { type: "thinking", thinking: "The user wants vegan food." },
+          { type: "text", text: "Try the vegetable curry." },
+        ],
+        citations: [
+          { start: 0, end: 5, text: "The u", type: "THINKING_CONTENT", sources: [{ type: "document", id: "seed-bread" }] },
+          { start: 8, end: 23, text: "vegetable curry", type: "TEXT_CONTENT", sources: [{ type: "document", id: "seed-curry" }] },
+        ],
+      },
+    });
+    const res = await handle(request("chat", chatBody), env, { fetch: impl, rateLimit: allow });
+    expect(await res.json()).toEqual({
+      text: "Try the vegetable curry.",
+      citations: [{ start: 8, end: 23, text: "vegetable curry", sources: ["seed-curry"] }],
+    });
   });
 
   it("uses a model from the environment when set", async () => {
     const { impl, calls } = fakeCohere({ message: { content: [{ type: "text", text: "ok" }] } });
     await handle(request("chat", chatBody), { ...env, COHERE_CHAT_MODEL: "command-r7b-12-2024" }, { fetch: impl, rateLimit: allow });
     expect(calls[0].body.model).toBe("command-r7b-12-2024");
+    expect(calls[0].body.thinking).toBeUndefined();
   });
 
   it("rejects a client trying to send its own system prompt", () => {
