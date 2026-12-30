@@ -54,8 +54,18 @@ async function post<T>(fetchImpl: Fetch, apiKey: string, path: string, body: unk
 interface RawChatResponse {
   message?: {
     content?: { type: string; text?: string }[];
-    citations?: { start: number; end: number; text: string; sources?: { id?: string; document?: { id?: string } }[] }[];
+    citations?: { start: number; end: number; text: string; type?: string; sources?: { id?: string; document?: { id?: string } }[] }[];
   };
+}
+
+/**
+ * Command A Plus and the reasoning models think before answering by default.
+ * FoodLoop's answers are short, so thinking only adds delay and can use up
+ * max_tokens before any answer text is written. Other models don't take the
+ * setting, so it is sent only to these.
+ */
+export function thinksByDefault(model: string): boolean {
+  return /^command-a-(plus|reasoning)/.test(model);
 }
 
 export async function cohereChat(
@@ -68,6 +78,7 @@ export async function cohereChat(
     messages: options.messages,
     ...(options.documents?.length ? { documents: options.documents } : {}),
     ...(options.json ? { response_format: { type: "json_object" } } : {}),
+    ...(thinksByDefault(options.model) ? { thinking: { type: "disabled" } } : {}),
     temperature: 0.3,
     max_tokens: options.maxTokens ?? 500,
   });
@@ -75,7 +86,9 @@ export async function cohereChat(
     .filter((c) => c.type === "text" && typeof c.text === "string")
     .map((c) => c.text)
     .join("");
-  const citations = (raw.message?.citations ?? []).map((c) => ({
+  // Only citations into the answer text line up with `text`; thinking or plan
+  // citations point into content the app never shows.
+  const citations = (raw.message?.citations ?? []).filter((c) => !c.type || c.type === "TEXT_CONTENT").map((c) => ({
     start: c.start,
     end: c.end,
     text: c.text,
