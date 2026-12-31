@@ -8,7 +8,7 @@ It runs entirely in the browser with no server, account or API key, so anyone ca
 
 ![FoodLoop home page](docs/screenshots/home.webp)
 
-> **Live demo:** [amartya2001-droid.github.io/Foodloop](https://amartya2001-droid.github.io/Foodloop/), hosted free on GitHub Pages (see [Deploy](#deploy-to-github-pages)). The AI features switch on there once the Cohere proxy is deployed.
+> **Live demo:** [amartya2001-droid.github.io/Foodloop](https://amartya2001-droid.github.io/Foodloop/), hosted free on GitHub Pages (see [Deploy](#deploy-to-github-pages)). The Cohere features are on there, through a Cloudflare Worker proxy.
 
 ## Features
 
@@ -54,9 +54,9 @@ FoodLoop works fully without AI. With a [Cohere](https://cohere.com) API key it 
 
 | Feature | Cohere model | What it does |
 | --- | --- | --- |
-| Grounded helper | Command A Plus (`command-a-plus-05-2026`) | Sends the conversation plus the live listings and partners as **documents**. Cohere's answer comes back with **citations**: cited phrases are highlighted and the listings used appear as links. |
+| Grounded helper | Command A (`command-a-03-2025`) | Sends the conversation plus the live listings and partners as **documents**. Cohere's answer comes back with **citations**: cited phrases are highlighted and the listings used appear as links. |
 | Describe what you need | Rerank 5 fast (`rerank-v5.0-fast`) | Re-orders available listings by how well they fit a plain-language request and shows each match's relevance. |
-| Recipe ideas | Command A Plus, JSON mode | Returns three structured recipes. The proxy only accepts well-formed JSON. |
+| Recipe ideas | Command A, JSON mode | Returns three structured recipes. The proxy only accepts well-formed JSON. |
 
 <table>
   <tr>

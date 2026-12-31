@@ -2,7 +2,7 @@
 
 // server/cohere.ts
 var COHERE_API = "https://api.cohere.com/v2";
-var DEFAULT_CHAT_MODEL = "command-a-plus-05-2026";
+var DEFAULT_CHAT_MODEL = "command-a-03-2025";
 var DEFAULT_RERANK_MODEL = "rerank-v5.0-fast";
 var CohereError = class extends Error {
   constructor(message, status) {

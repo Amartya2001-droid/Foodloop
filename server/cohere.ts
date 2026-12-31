@@ -5,7 +5,9 @@
  */
 
 export const COHERE_API = "https://api.cohere.com/v2";
-export const DEFAULT_CHAT_MODEL = "command-a-plus-05-2026";
+// Command A (Mar 2025): works with standard Cohere API keys and supports
+// documents with citations and JSON mode. Override with COHERE_CHAT_MODEL.
+export const DEFAULT_CHAT_MODEL = "command-a-03-2025";
 export const DEFAULT_RERANK_MODEL = "rerank-v5.0-fast";
 
 export type Fetch = typeof fetch;
