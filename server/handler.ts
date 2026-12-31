@@ -236,6 +236,10 @@ export async function handle(request: Request, env: Env, options: HandlerOptions
   } catch (err) {
     if (err instanceof BadRequest) return json({ error: err.message }, 400, cors);
     const status = err instanceof CohereError && err.status === 429 ? 429 : 502;
-    return json({ error: status === 429 ? "The AI service is busy. Try again shortly." : "The AI service couldn't answer right now." }, status, cors);
+    if (status === 429) return json({ error: "The AI service is busy. Try again shortly." }, 429, cors);
+    // Say why without leaking anything secret, so the owner can fix the setup.
+    const reason = err instanceof CohereError ? `Cohere ${err.status}` : "Cohere unreachable";
+    console.error(`FoodLoop AI proxy: ${route} failed (${reason})`);
+    return json({ error: `The AI service couldn't answer right now (${reason}).` }, 502, cors);
   }
 }
