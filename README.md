@@ -8,7 +8,7 @@ It runs entirely in the browser with no server, account or API key, so anyone ca
 
 ![FoodLoop home page](docs/screenshots/home.webp)
 
-> **Live demo:** not live yet. FoodLoop builds to static files, so it can be hosted free on GitHub Pages; see [Deploy](#deploy-to-github-pages).
+> **Live demo:** [amartya2001-droid.github.io/Foodloop](https://amartya2001-droid.github.io/Foodloop/), hosted free on GitHub Pages (see [Deploy](#deploy-to-github-pages)). The AI features switch on there once the Cohere proxy is deployed.
 
 ## Features
 
