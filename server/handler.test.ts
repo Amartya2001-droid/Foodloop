@@ -110,7 +110,18 @@ describe("chat", () => {
     const { impl } = fakeCohere({ message: "invalid api token" }, 401);
     const res = await handle(request("chat", chatBody), env, { fetch: impl, rateLimit: allow });
     expect(res.status).toBe(502);
-    expect(JSON.stringify(await res.json())).not.toMatch(/token|key/i);
+    const body = await res.json();
+    expect(JSON.stringify(body)).not.toMatch(/token|key/i);
+    expect(body.error).toMatch(/\(Cohere 401\)/);
+  });
+
+  it("says when Cohere can't be reached at all", async () => {
+    const impl = (async () => {
+      throw new TypeError("fetch failed");
+    }) as unknown as typeof fetch;
+    const res = await handle(request("chat", chatBody), env, { fetch: impl, rateLimit: allow });
+    expect(res.status).toBe(502);
+    expect((await res.json()).error).toMatch(/Cohere unreachable/);
   });
 });
 
