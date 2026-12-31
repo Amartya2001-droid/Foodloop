@@ -52,12 +52,18 @@ describe("chat", () => {
     });
     expect(calls[0].url).toBe("https://api.cohere.com/v2/chat");
     expect(calls[0].auth).toBe("Bearer test-key");
-    expect(calls[0].body.model).toBe("command-a-plus-05-2026");
+    expect(calls[0].body.model).toBe("command-a-03-2025");
     const messages = calls[0].body.messages as { role: string; content: string }[];
     expect(messages[0].role).toBe("system");
     expect(messages[0].content).toMatch(/FoodLoop/);
     expect(messages[1]).toEqual({ role: "user", content: "Any vegan food?" });
     expect(calls[0].body.documents).toEqual(chatBody.documents);
+    expect(calls[0].body.thinking).toBeUndefined();
+  });
+
+  it("turns thinking off for models that reason by default", async () => {
+    const { impl, calls } = fakeCohere({ message: { content: [{ type: "text", text: "ok" }] } });
+    await handle(request("chat", chatBody), { ...env, COHERE_CHAT_MODEL: "command-a-plus-05-2026" }, { fetch: impl, rateLimit: allow });
     expect(calls[0].body.thinking).toEqual({ type: "disabled" });
   });
 
