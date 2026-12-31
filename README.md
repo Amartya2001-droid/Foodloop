@@ -104,6 +104,15 @@ npx wrangler secret put COHERE_API_KEY
 npx wrangler deploy
 ```
 
+**No terminal?** The Worker is also built as one plain file, [`cloudflare/worker.js`](cloudflare/worker.js), that you can paste into the Cloudflare dashboard:
+
+1. In Cloudflare, open **Workers & Pages → Create → Start with Hello World**, name it `foodloop-ai` and deploy.
+2. Open **Edit code**, replace everything with the contents of `cloudflare/worker.js`, and deploy.
+3. Under the Worker's **Settings → Variables and Secrets**, add a **Secret** `COHERE_API_KEY` with your key, and a **Text** variable `ALLOWED_ORIGINS` set to `https://amartya2001-droid.github.io`.
+4. Copy the Worker's `workers.dev` URL and use it for **AI_API_URL** below.
+
+After changing anything in `server/`, run `npm run build:worker` to refresh that file (a test fails if it's out of date).
+
 `wrangler.toml` only allows requests from `https://amartya2001-droid.github.io`; change `ALLOWED_ORIGINS` if you host the site elsewhere. Then add a repository variable **AI_API_URL** (Settings → Secrets and variables → Actions → Variables) with the Worker's URL and rerun the Pages deploy. The URL is public by design; the key stays in the Worker.
 
 ## Getting started
